@@ -126,8 +126,8 @@ pub const TokenResult = struct {
         raw: []const u8,
     };
 
-    buffer: std.ArrayListUnmanaged(u8) = .empty,
-    locations: std.ArrayListUnmanaged(TokenLocation) = .empty,
+    buffer: std.ArrayList(u8) = .empty,
+    locations: std.ArrayList(TokenLocation) = .empty,
 
     pub const empty = TokenResult{};
 

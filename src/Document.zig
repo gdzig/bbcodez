@@ -179,7 +179,7 @@ pub const Walker = struct {
 
     allocator: Allocator,
     document: Document,
-    stack: std.ArrayListUnmanaged(TraversalFrame),
+    stack: std.ArrayList(TraversalFrame),
     order: TraversalOrder,
 
     /// Creates a new walker for the given document.

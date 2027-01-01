@@ -351,5 +351,5 @@ pub fn iterator(self: Node, opts: struct {
 }
 
 const std = @import("std");
-const ArrayList = std.ArrayListUnmanaged;
+const ArrayList = std.ArrayList;
 const Allocator = std.mem.Allocator;

@@ -91,7 +91,7 @@ fn collectWorktreeSnapshotPaths(allocator: std.mem.Allocator, io: std.Io, cwd: s
     defer snapshots_dir.close(io);
 
     var walker = try snapshots_dir.walk(allocator);
-    defer walker.deinit();
+    defer compat.deinitWalker(&walker, io);
 
     var paths: std.ArrayList([]const u8) = .empty;
     while (try walker.next(io)) |entry| {
@@ -164,3 +164,5 @@ fn fatal(io: std.Io, comptime fmt: []const u8, args: anytype) !void {
 }
 
 const std = @import("std");
+
+const compat = @import("compat.zig");
