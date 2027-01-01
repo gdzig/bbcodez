@@ -238,7 +238,7 @@ test "complex parsing" {
 
 const std = @import("std");
 const testing = std.testing;
-const ArrayList = std.ArrayListUnmanaged;
+const ArrayList = std.ArrayList;
 
 const Document = @import("Document.zig");
 
